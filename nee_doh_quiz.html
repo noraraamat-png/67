@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milline Nee Doh Squishy sa oled?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 650px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .question-section {
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .question-number {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .question-text {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .option input[type="radio"]:checked + label {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .reset-btn {
+            background: #ddd;
+            color: #333;
+            flex: 1;
+        }
+
+        .reset-btn:hover {
+            background: #ccc;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .result-section {
+            display: none;
+            text-align: center;
+            animation: slideIn 0.5s ease;
+        }
+
+        .result-section.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-icon {
+            font-size: 100px;
+            margin-bottom: 20px;
+        }
+
+        .result-image {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            margin: 0 auto 20px;
+            display: block;
+            border-radius: 15px;
+        }
+
+        .result-title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .result-type {
+            font-size: 18px;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .result-description {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.7;
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            text-align: left;
+        }
+
+        .traits {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .trait {
+            background: #f0f4ff;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #333;
+            border-left: 3px solid #667eea;
+        }
+
+        .trait strong {
+            color: #667eea;
+        }
+
+        #quizSection {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="quizSection">
+            <h1>🤏 Milline Nee Doh sa oled?</h1>
+            <p class="subtitle">Vasta küsimustele ja uuri välja, milline päris Nee Doh Squishy sa oled!</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <form id="quizForm">
+                <!-- Küsimused lisatakse JavaScriptiga -->
+            </form>
+
+            <div class="button-group">
+                <button type="submit" class="submit-btn" form="quizForm">Näita minu Nee Doh!</button>
+                <button type="button" class="reset-btn" onclick="resetQuiz()">Uuesti</button>
+            </div>
+        </div>
+
+        <div id="resultSection" class="result-section">
+            <div class="result-icon" id="resultIcon"></div>
+            <img id="resultImage" class="result-image" alt="Nee Doh squishy">
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-type" id="resultType"></div>
+            <div class="result-description" id="resultDescription"></div>
+            
+            <div class="traits" id="traits"></div>
+
+            <div class="button-group">
+                <button type="button" class="submit-btn" onclick="resetQuiz()">Uuesti proovida</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Kuidas sa tavaliselt maailmale reageerid?",
+                answers: [
+                    { text: "Kiiremini ja energilisemalt kui teised", type: "dreamdrop" },
+                    { text: "Rahulikult ja tasakaalustatult", type: "nicecube" },
+                    { text: "Positiivselt ja ilusalt", type: "gumdrop" },
+                    { text: "Mitmekülgselt ja paindlikult", type: "teenie" }
+                ]
+            },
+            {
+                question: "Kuidas sa käitud keeruliste hetkedega?",
+                answers: [
+                    { text: "Kasutan fantaasiat ja loomingut", type: "dreamdrop" },
+                    { text: "Jään loogika ja selguse juures", type: "nicecube" },
+                    { text: "Leidsin rõõmu ja tegin teistest paremaks", type: "gumdrop" },
+                    { text: "Kohandusin paindlikult", type: "teenie" }
+                ]
+            },
+            {
+                question: "Mis on sinu ideaalne pühapäev?",
+                answers: [
+                    { text: "Unistamine ja uued kogemused", type: "dreamdrop" },
+                    { text: "Rahulik planeerimine", type: "nicecube" },
+                    { text: "Sõpradega lõbusus", type: "gumdrop" },
+                    { text: "Erinevate tegevustega", type: "teenie" }
+                ]
+            },
+            {
+                question: "Kuidas teised sind kirjeldavad?",
+                answers: [
+                    { text: "Loov ja tundlik", type: "dreamdrop" },
+                    { text: "Tugev ja usaldusvääärne", type: "nicecube" },
+                    { text: "Positiivne ja kallis", type: "gumdrop" },
+                    { text: "Paindlik ja mitmekülgne", type: "teenie" }
+                ]
+            },
+            {
+                question: "Mis värvi eelistuksid?",
+                answers: [
+                    { text: "Unistuslikud pastelid", type: "dreamdrop" },
+                    { text: "Jahedad, sälgavad värvid", type: "nicecube" },
+                    { text: "Helged, magusad värvid", type: "gumdrop" },
+                    { text: "Kõik värvid on head", type: "teenie" }
+                ]
+            },
+            {
+                question: "Kuidas sa suhtled inimestega?",
+                answers: [
+                    { text: "Empaatiline ja sügavalt", type: "dreamdrop" },
+                    { text: "Juhusele ja ausalt", type: "nicecube" },
+                    { text: "Soojalt ja rõõmsalt", type: "gumdrop" },
+                    { text: "Kõigiga rahu otsides", type: "teenie" }
+                ]
+            },
+            {
+                question: "Mis sind motiveerib?",
+                answers: [
+                    { text: "Unistused ja väljendamine", type: "dreamdrop" },
+                    { text: "Selgus ja eesmärgid", type: "nicecube" },
+                    { text: "Armastus ja toetamine", type: "gumdrop" },
+                    { text: "Kasvamine ja õppimine", type: "teenie" }
+                ]
+            },
+            {
+                question: "Kuidas sa pingestule reageerid?",
+                answers: [
+                    { text: "Loomine ja fantaasiad aitavad", type: "dreamdrop" },
+                    { text: "Planeerimine ja selge pea", type: "nicecube" },
+                    { text: "Positiivne suhtumine", type: "gumdrop" },
+                    { text: "Paindlikkus ja kohanemine", type: "teenie" }
+                ]
+            },
+            {
+                question: "Milline on sinu roll sõprade seas?",
+                answers: [
+                    { text: "Inspireerija ja unistuja", type: "dreamdrop" },
+                    { text: "Stabiilne ja usaldusvääruline", type: "nicecube" },
+                    { text: "Positiivne energia allikas", type: "gumdrop" },
+                    { text: "Vahendaja ja parandaja", type: "teenie" }
+                ]
+            },
+            {
+                question: "Kuidas sa tajud maailma?",
+                answers: [
+                    { text: "Emtsionaalse ja esteetilise poolega", type: "dreamdrop" },
+                    { text: "Loogiliselt ja praktiliselt", type: "nicecube" },
+                    { text: "Soojalt ja armastusega", type: "gumdrop" },
+                    { text: "Mitmekülgselt ja lahti mõtetega", type: "teenie" }
+                ]
+            }
+        ];
+
+        const results = {
+            dreamdrop: {
+                icon: "💧",
+                image: "https://images.unsplash.com/photo-1609708536965-59a43e3ca739?w=400&h=400&fit=crop",
+                title: "Dream Drop",
+                type: "Pisarakujuline - Tundlik & Loov",
+                description: "Sa oled Dream Drop! Sind iseloomustab sügav empaatia ja loomingulisus. Sa nägid maailmas iluust ja fantaasiat, ning oled võimeline inspireerima teisi. Su tundlikkus on sinu tugevus, mitte nõrkus. Sa oled unistuja, kelle unistused muudavad maailma paremaks.",
+                traits: [
+                    { label: "Loov", description: "Ideede allikas" },
+                    { label: "Tundlik", description: "Südamega tunnetaja" },
+                    { label: "Empaatiline", description: "Teiste tundeid mõistab" },
+                    { label: "Visionäär", description: "Näeb tulevikku" }
+                ]
+            },
+            nicecube: {
+                icon: "❄️",
+                image: "https://images.unsplash.com/photo-1583422409516-2895a77efded?w=400&h=400&fit=crop",
+                title: "Ice Cube",
+                image: "https://images.unsplash.com/photo-1583422409516-2895a77efded?w=400&h=400&fit=crop",
+                type: "Ice Cube - Tugev & Selge",
+                description: "Sa oled Ice Cube! Sind iseloomustab selgus, tugevus ja usaldusväärsus. Sa oled inimene, kelle peale võib alati loota. Sinu loogika ja praktilisus teeb sind hädavajalikuks tiimis. Sa oled külm väljalt, kuid soe südamega inimene.",
+                traits: [
+                    { label: "Kulukas", description: "Selge mõtlemine" },
+                    { label: "Tugev", description: "Sisemise jõu allikas" },
+                    { label: "Usaldusvääne", description: "Tugi otsijate jaoks" },
+                    { label: "Praktiliselt", description: "Lahenduse leidja" }
+                ]
+            },
+            gumdrop: {
+                icon: "🍬",
+                image: "https://images.unsplash.com/photo-1609708536965-59a43e3ca739?w=400&h=400&fit=crop",
+                title: "Gumdrop",
+                type: "Maiustus - Positiivne & Soe",
+                description: "Sa oled Gumdrop! Sind iseloomustab magus positiivsus ja soe empaatia. Sa oskad teha teiste inimeste päeva paremaks, lihtsalt olles selles. Su rõõm on nakitav ja sinu armastus siiras. Sa oled maiustetunnus iga tiimi jaoks!",
+                traits: [
+                    { label: "Positiivne", description: "Rõõmu andjale" },
+                    { label: "Sõbralik", description: "Kõigiga hästi tuleb" },
+                    { label: "Kallis", description: "Armastusest tulev" },
+                    { label: "Helge", description: "Valguse andja" }
+                ]
+            },
+            teenie: {
+                icon: "✨",
+                image: "https://images.unsplash.com/photo-1611080626919-7cf86a9dbab5?w=400&h=400&fit=crop",
+                title: "Ice Cream",
+                type: "Ice Cream - Paindlik & Mitmekülgne",
+                description: "Sa oled Ice Cream! Sind iseloomustab paindlikkus, mitmekülgsus ja sügav mõistmine. Sa näed kõikes potentsiaali ja suudad kohaneda mis tahes olukorraga. Sa oled inimene, kes teeb tiimi rikkalikumaks. Su erinevad tahud muudavad sind unikaalseks.",
+                traits: [
+                    { label: "Paindlik", description: "Kohandumisvõimelane" },
+                    { label: "Mitmekülgne", description: "Palju huvisid" },
+                    { label: "Tasakaalus", description: "Harmooniat otsija" },
+                    { label: "Arenev", description: "Alati õppija" }
+                ]
+            }
+        };
+
+        function initializeQuiz() {
+            const form = document.getElementById('quizForm');
+            form.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const section = document.createElement('div');
+                section.className = 'question-section';
+                section.innerHTML = `
+                    <div class="question-number">Küsimus ${index + 1}/${questions.length}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options">
+                        ${q.answers.map((answer, answerIndex) => `
+                            <div class="option">
+                                <input type="radio" id="q${index}_a${answerIndex}" name="question_${index}" value="${answer.type}" required>
+                                <label for="q${index}_a${answerIndex}">${answer.text}</label>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                form.appendChild(section);
+            });
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+            const total = questions.length;
+            const percentage = (answered / total) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+        }
+
+        document.getElementById('quizForm').addEventListener('change', updateProgress);
+
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const answers = new FormData(this);
+            const scores = { dreamdrop: 0, nicecube: 0, gumdrop: 0, teenie: 0 };
+
+            for (let [key, value] of answers.entries()) {
+                scores[value]++;
+            }
+
+            let maxType = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+
+            displayResult(maxType);
+        });
+
+        function displayResult(type) {
+            const result = results[type];
+            document.getElementById('quizSection').style.display = 'none';
+            document.getElementById('resultSection').classList.add('show');
+            document.getElementById('resultIcon').textContent = result.icon;
+            document.getElementById('resultImage').src = result.image;
+            document.getElementById('resultTitle').textContent = result.title;
+            document.getElementById('resultType').textContent = result.type;
+            document.getElementById('resultDescription').textContent = result.description;
+            
+            const traitsHTML = result.traits.map(trait => `
+                <div class="trait">
+                    <strong>${trait.label}</strong><br/>
+                    ${trait.description}
+                </div>
+            `).join('');
+            document.getElementById('traits').innerHTML = traitsHTML;
+        }
+
+        function resetQuiz() {
+            document.getElementById('quizForm').reset();
+            document.getElementById('quizSection').style.display = 'block';
+            document.getElementById('resultSection').classList.remove('show');
+            updateProgress();
+        }
+
+        // Inicialiseeri küsitlus
+        initializeQuiz();
+    </script>
+</body>
+</html>
